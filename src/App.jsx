@@ -4,6 +4,7 @@ import Player from "./Player";
 import GameBoard from "./Gameboard";
 import Log from "./log.jsx";
 import { WINNING_COMBINATIONS } from "./winningcombinations.jsx";
+import GameOver from "./GameOver.jsx";
 
 const initialGameBoard = [
   [null, null, null],
@@ -49,6 +50,8 @@ function App() {
       }
   }
 
+  const hasDraw = gameTurns.length === 9 && !winner;
+
 
   function handleSelectSquare(rowIndex, colIndex) {
     // setActivePlayer((curActivePlayer) => curActivePlayer === 'X' ? 'O' : 'X');
@@ -69,7 +72,7 @@ function App() {
             <Player initialName={'Player 1'} symbol={'X'} isActive={activePlayer === 'X'}/>
             <Player initialName={'Player 2'} symbol={'O'} isActive={activePlayer === 'O'}/>
           </ol>
-          {winner && <p>You Won {winner}! </p>}
+          {(winner || hasDraw) && <GameOver winner={winner} />}
           <GameBoard onSelectSquare={handleSelectSquare} board={gameBoard}/>
       </div>
       <Log turns={gameTurns}/>

@@ -3,6 +3,7 @@ import { useState } from "react";
 import Player from "./Player";
 import GameBoard from "./Gameboard";
 import Log from "./log.jsx";
+import { WINNING_COMBINATIONS } from "./winningcombinations.jsx";
 
 function App() {
   const [gameTurns, setGameTurns] = useState([]);

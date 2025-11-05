@@ -1,4 +1,4 @@
-function GameBoard({ onSelectSquare, board}) {
+function GameBoard({ onSelectSquare, board }) {
   return (
     <ol id="game-board">
       {board.map((row, rowIndex) => (
@@ -6,7 +6,10 @@ function GameBoard({ onSelectSquare, board}) {
           <ol>
             {row.map((PlayerSymbol, colIndex) => (
               <li key={colIndex}>
-                <button onClick={() => onSelectSquare(rowIndex, colIndex)} disabled={PlayerSymbol !== null}>
+                <button
+                  onClick={() => onSelectSquare(rowIndex, colIndex)}
+                  disabled={PlayerSymbol !== null}
+                >
                   {PlayerSymbol}
                 </button>
               </li>
